@@ -92,101 +92,42 @@ const students = [
   },
 ];
 
-// every;
+// const activeStudents = students.reduce((acc, item) => {
+//   if (item.isActive) {
+//     acc.push(item.name);
+//   }
+//   return acc;
+// }, []);
 
-// const result1 = students.every(({age}) => age > 20); // false
-// console.log(result1);
+// console.log(activeStudents);
 
-// // some
-// const result2 = students.some(({ age }) => age > 20); // true
-// console.log(result2);
+// const grouppedStudents = students.reduce(
+//   (acc, item) => {
+//     if (item.livesInDorm) {
+//       acc.dorm.push(item.name);
+//     } else {
+//       acc.notDorm.push(item.name);
+//     }
+//     return acc;
+//   },
+//   {
+//     dorm: [],
+//     notDorm: [],
+//   }
+// );
 
-// flatMap
+// console.log(grouppedStudents);
 
-// const courses = students.map(({ courses }) => courses);
-// console.log(courses);
+const grouppedByFaculty = students.reduce((acc, item) => {
+  console.log(acc[item.faculty]);
 
-// const courses = students.flatMap(({ courses }) => courses);
-// console.log(courses);
+  if (!acc[item.faculty]) {
+    acc[item.faculty] = [];
+  }
 
-// // flat (не перебираючий/функціональний)
+  acc[item.faculty].push(item);
 
-// const arr = [1, 2, [2, 3, [4, 5, [6, 7, [8, 9]]]]];
-// console.log(arr.flat(Infinity));
+  return acc;
+}, {});
 
-// findIndex
-
-// const arr1 = [1, 2, 3, 4, 5];
-
-// const index = arr1.findIndex(num => num > 3);
-// console.log(index);
-
-// sort (мутує)
-// toSorted
-
-// const nums = [26, 40, 59, 36, 10];
-
-// console.log(nums.toSorted());
-
-// const nums1 = [26, 3, 40, 59, 5, 36, 4, 10, 1];
-
-// console.log(nums1.toSorted()); // [1, 10, 26, 3, 36, 4, 40, 5, 59]
-
-// console.log(nums1.toSorted((a, b) => a - b)); // 1 -> 100
-// console.log(nums1.toSorted((a, b) => b - a)); // 100 -> 1
-
-// const letters = [
-//   'apple',
-//   'cake',
-//   'potato',
-//   'tomato',
-//   'cucumber',
-//   'banana',
-//   'cabbage',
-// ];
-
-// console.log(letters.toSorted());
-
-// const letters1 = [
-//   'apple',
-//   'cake',
-//   'Potato',
-//   'tomato',
-//   'Cucumber',
-//   'banana',
-//   'Cabbage',
-// ];
-
-// console.log(letters1.toSorted()); // ['Cabbage', 'Cucumber', 'Potato', 'apple', 'banana', 'cake', 'tomato']
-
-// console.log(letters1.toSorted((a, b) => a.localeCompare(b))); // a -> z
-// console.log(letters1.toSorted((a, b) => b.localeCompare(a))); // z -> a
-
-// console.log(students.toSorted((a, b) => a.age - b.age));
-// console.log(students.toSorted((a, b) => a.name.localeCompare(b.name)));
-
-// reduce
-
-// const numbers = [2, 6, 3, 8, 30, 34, 25];
-
-// const sum = numbers.reduce((acc, item, idx) => {
-//   console.log(`Iteration # ${idx + 1}`);
-//   console.log('acc', acc);
-//   console.log('item', item);
-//   const res = acc + item;
-//   console.log('res', res);
-//   return res;
-// }, 0);
-
-// console.log(sum);
-
-// const filteredStudents = students.filter((item) => item.isActive);
-// const names = filteredStudents.map((item) => item.name);
-// const sortedNames = names.toSorted((a, b) => a.localeCompare(b));
-
-const sortedNames = students
-  .filter(item => item.isActive)
-  .map(item => item.name)
-  .toSorted((a, b) => a.localeCompare(b));
-
-console.log(sortedNames);
+console.log(grouppedByFaculty);
