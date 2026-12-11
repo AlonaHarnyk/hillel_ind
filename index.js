@@ -1,43 +1,98 @@
-// DOM
+// const input = document.querySelector('input');
 
-// console.log(document);
+// input.name = 'query';
+
+// input.value = 'Test';
+
+// const paragraph = document.querySelector('.text');
+// paragraph.textContent = 'Hello!';
+
+// console.log(paragraph.textContent);
+
+// paragraph.classList.add('test');
+// console.log(paragraph.classList.contains('text'));
+// console.log(paragraph.classList.contains('item'));
+// paragraph.classList.remove('test');
+// paragraph.classList.replace('test', 'test1');
+// paragraph.classList.toggle('test');
+
+// const root = document.querySelector('#root');
+
+// root.style.backgroundColor = 'teal';
+// root.style.fontSize = '20px';
+// root.style.display = 'flex';
+
+// const img = document.querySelector('img');
+// console.log(img);
+
+// const img = root.querySelector('img');
+
+// console.log(img);
+// console.log(img.alt);
+
+// console.log(img.hasAttribute('src'));
+// // console.log(img.getAttribute('alt'));
+
+// img.setAttribute(
+//   'src',
+//   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQODf9dzCvlCAyDwoTgEndKmC9vECmZtMKWwGpKoV8Gfg&s=10'
+// );
+// img.removeAttribute('src');
+// console.log(img.attributes);
+
+// const saveBtn = document.querySelector('[data-action="save"]');
+// console.log(saveBtn);
+
+// console.log(saveBtn.dataset.action);
+
+// const title = document.createElement('h1');
+// console.log(title);
+// title.textContent = 'Title';
+// title.style.color = 'orange';
 
 // const body = document.body;
 
-// console.log(body);
+// body.append(title);
+// body.prepend(title);
+// body.before(title);
+// body.after(title);
 
-const root = document.querySelector('#root');
-// // const root = document.getElementById('root');
+// img.remove();
 
-// console.log(root);
+// const testRoot = document.querySelector('#root');
 
-// const div = document.querySelector('div');
-// console.log(div);
+// console.log(testRoot.innerHTML);
 
-// const form = document.querySelector('form');
-// console.log(form); // null
+// testRoot.innerHTML = '';
 
-// const divs = document.querySelectorAll('div');
-// console.log(divs);
+// const testDiv = document.querySelector('.test');
 
-// const divs1 = document.querySelectorAll('#root div');
-// console.log(divs1);
+// console.log(testDiv.innerHTML);
 
-// const forms = document.querySelectorAll('form');
-// console.log(forms); // []
+// testDiv.innerHTML = '';
 
-console.log(root.parentNode);
+// testDiv.innerHTML = '<span>Test title :)</span>';
 
-// console.log(root.childNodes);
+// testDiv.insertAdjacentHTML('afterbegin', '<p>123</p>');
+// testDiv.insertAdjacentHTML('afterend', '<p>123</p>');
+// testDiv.insertAdjacentHTML('beforebegin', '<p>123</p>');
+// testDiv.insertAdjacentHTML('beforeend', '<p>123</p>');
 
-console.log(root.children);
+const list = document.querySelector('.list');
 
-// console.log(root.firstChild);
-// console.log(root.firstElementChild);
+const users = [
+  { id: 1, name: 'Ann', age: 16 },
+  { id: 2, name: 'Oleh', age: 35 },
+  { id: 3, name: 'Serg', age: 28 },
+];
 
-// console.log(root.lastChild);
-// console.log(root.lastElementChild);
+const markup = users
+  .map(
+    ({ id, name, age }) =>
+      `<li id=${id}><h3>${name}</h3><p>${age}</p><button>Delete</button></li>`
+  )
+  .join('');
 
-// console.log(root.previousElementSibling);
+console.log(markup);
 
-// console.log(root.nextElementSibling);
+list.insertAdjacentHTML('afterbegin', markup);
