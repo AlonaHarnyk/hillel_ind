@@ -1,98 +1,101 @@
-// const input = document.querySelector('input');
+// I
 
-// input.name = 'query';
+// const clickBtn = document.querySelector('.click');
 
-// input.value = 'Test';
+// // console.log(clickBtn);
 
-// const paragraph = document.querySelector('.text');
-// paragraph.textContent = 'Hello!';
+// clickBtn.addEventListener('click', () => {
+//   console.log('Click!!!');
+// });
 
-// console.log(paragraph.textContent);
+// II
 
-// paragraph.classList.add('test');
-// console.log(paragraph.classList.contains('text'));
-// console.log(paragraph.classList.contains('item'));
-// paragraph.classList.remove('test');
-// paragraph.classList.replace('test', 'test1');
-// paragraph.classList.toggle('test');
+// const buttons = document.querySelectorAll('.list button');
 
-// const root = document.querySelector('#root');
+// console.log(buttons);
 
-// root.style.backgroundColor = 'teal';
-// root.style.fontSize = '20px';
-// root.style.display = 'flex';
+// buttons.forEach(button => {
+//   button.addEventListener('click', event => {
+//     console.log(event);
+//     console.log(event.target);
+//     console.log(event.target.textContent);
+//   });
+// });
 
-// const img = document.querySelector('img');
-// console.log(img);
+// III
 
-// const img = root.querySelector('img');
+// const btn = document.querySelector('.one-time');
 
-// console.log(img);
-// console.log(img.alt);
+// const handler = () => {
+//   console.log('One time!');
+// };
 
-// console.log(img.hasAttribute('src'));
-// // console.log(img.getAttribute('alt'));
+// btn.addEventListener('click', handler);
 
-// img.setAttribute(
-//   'src',
-//   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQODf9dzCvlCAyDwoTgEndKmC9vECmZtMKWwGpKoV8Gfg&s=10'
-// );
-// img.removeAttribute('src');
-// console.log(img.attributes);
+// btn.removeEventListener('click', handler);
 
-// const saveBtn = document.querySelector('[data-action="save"]');
-// console.log(saveBtn);
+// IV
 
-// console.log(saveBtn.dataset.action);
+// keydown
+// keyup
 
-// const title = document.createElement('h1');
-// console.log(title);
-// title.textContent = 'Title';
-// title.style.color = 'orange';
+// code
+// key (depends on selected language)
 
-// const body = document.body;
+// window.addEventListener('keydown', event => {
+//   // console.log(event);
+//   // if (event.code === 'Escape') {
+//   //   console.log('Escape');
+//   // }
 
-// body.append(title);
-// body.prepend(title);
-// body.before(title);
-// body.after(title);
+//   // if (event.altKey && event.key === 'Enter') {
+//   //   console.log('Combination!');
+//   // }
+// });
 
-// img.remove();
+// V
 
-// const testRoot = document.querySelector('#root');
+// const form = document.querySelector('form');
 
-// console.log(testRoot.innerHTML);
+// form.addEventListener('submit', event => {
+//   event.preventDefault();
+//   // console.log(event);
+//   // console.log(event.target);
+//   // console.log(event.target.elements);
 
-// testRoot.innerHTML = '';
+//   // I
+//   // const data = {
+//   //   name: event.target.elements.name.value,
+//   //   email: event.target.elements.email.value,
+//   // };
 
-// const testDiv = document.querySelector('.test');
+//   // console.log(data);
 
-// console.log(testDiv.innerHTML);
+//   // II
+//   // const formData = new FormData(event.target);
+//   // console.log(formData);
+//   // const name = formData.get('name');
+//   // const email = formData.get('email');
+//   // const data = { name, email };
+//   // console.log(data);
+// });
 
-// testDiv.innerHTML = '';
+// VI
 
-// testDiv.innerHTML = '<span>Test title :)</span>';
+const search = document.querySelector('.search');
 
-// testDiv.insertAdjacentHTML('afterbegin', '<p>123</p>');
-// testDiv.insertAdjacentHTML('afterend', '<p>123</p>');
-// testDiv.insertAdjacentHTML('beforebegin', '<p>123</p>');
-// testDiv.insertAdjacentHTML('beforeend', '<p>123</p>');
+// search.addEventListener('input', e => {
+//   console.log(e.target.value);
+// });
 
-const list = document.querySelector('.list');
+// search.addEventListener('focus', e => {
+//   console.log('Focused!');
+// });
 
-const users = [
-  { id: 1, name: 'Ann', age: 16 },
-  { id: 2, name: 'Oleh', age: 35 },
-  { id: 3, name: 'Serg', age: 28 },
-];
+// search.addEventListener('blur', e => {
+//   console.log('Focused lost!');
+// });
 
-const markup = users
-  .map(
-    ({ id, name, age }) =>
-      `<li id=${id}><h3>${name}</h3><p>${age}</p><button>Delete</button></li>`
-  )
-  .join('');
-
-console.log(markup);
-
-list.insertAdjacentHTML('afterbegin', markup);
+// search.addEventListener('change', e => {
+//   console.log('Value changed!');
+// });
